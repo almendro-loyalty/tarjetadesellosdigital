@@ -1,0 +1,9 @@
+---
+import { GUIAS } from '../data/site';
+interface Props { actual?: string }
+const { actual } = Astro.props;
+const lista = GUIAS.filter((g) => g.href !== actual);
+---
+<ul class="guias">
+  {lista.map((g) => <li><a href={g.href}>{g.t}</a><p>{g.d}</p></li>)}
+</ul>

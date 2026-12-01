@@ -1,0 +1,69 @@
+---
+import type { Estilo } from '../data/nombres';
+interface Props { estilos: Estilo[]; negocio: string; ejemploK: string }
+const { estilos, negocio, ejemploK } = Astro.props;
+const data = estilos.map((e) => ({ key: e.key, words: e.words, t: e.t }));
+---
+<form class="tool" id="gn" onsubmit="return false" aria-labelledby="gn-h">
+  <h2 id="gn-h">Genera 12 nombres para tu {negocio}</h2>
+  <div class="campo">
+    <span class="lab" id="gn-e">Estilo</span>
+    <div class="chips" role="group" aria-labelledby="gn-e">
+      {estilos.map((e, i) => <button type="button" class="chip" data-v={e.key} aria-pressed={i === 0 ? 'true' : 'false'}>{e.label}</button>)}
+    </div>
+  </div>
+  <div class="campo">
+    <label for="gn-k">Tu nombre, apodo o barrio (opcional)</label>
+    <input type="text" id="gn-k" maxlength="24" placeholder={`Por ejemplo: ${ejemploK}`} autocomplete="off">
+    <small>Con una palabra tuya salen nombres más tuyos. Sin ella también funciona.</small>
+  </div>
+  <div class="acciones"><button type="submit" class="btn" id="gn-go">Generar nombres</button><button type="button" class="btn sec" id="gn-otra">Otra tanda</button></div>
+  <div class="resultado" aria-live="polite">
+    <ul class="nombres" id="gn-out"></ul>
+    <p class="nota">Antes de decidir, busca el nombre en tu ciudad, en redes y en el registro de marcas de tu país.</p>
+  </div>
+  <script type="application/json" id="gn-data" set:html={JSON.stringify(data)} />
+</form>
+<script>
+const D = JSON.parse(document.getElementById('gn-data')!.textContent || '[]') as { key: string; words: string[]; t: string[] }[];
+const out = document.getElementById('gn-out')!;
+const k = document.getElementById('gn-k') as HTMLInputElement;
+const chips = [...document.querySelectorAll<HTMLButtonElement>('#gn .chip')];
+let estilo = D[0].key;
+const cap = (s: string) => s.replace(/(^|\s)(\p{Ll})/gu, (_, a, b) => a + b.toUpperCase());
+const sinArt = (w: string) => w.replace(/^(La|El|la|el)\s+/, '');
+function grupos(): string[][] {
+  const e = D.find((x) => x.key === estilo)!;
+  const kw = cap(k.value.trim().replace(/\s+/g, ' '));
+  const vistos = new Set<string>();
+  const res: string[][] = [];
+  for (const t of e.t) {
+    if (t.includes('{k}') && !kw) continue;
+    const ws = /\{w\}|\{W\}/.test(t) ? e.words : [''];
+    const g: string[] = [];
+    for (const w of ws) {
+      let n = t.replace('{k}', kw).replace('{w}', w).replace('{W}', sinArt(w));
+      n = n.replace(/^(la|el)\s/, (m) => m[0].toUpperCase() + m.slice(1)).replace(/ de el /g, ' del ').replace(/\s+/g, ' ').trim();
+      if (!vistos.has(n)) { vistos.add(n); g[g.length] = n; }
+    }
+    if (g.length) res[res.length] = g;
+  }
+  return res;
+}
+const mezcla = <T,>(a: T[]) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function generar() {
+  // una idea de cada plantilla por vuelta, así no salen 12 nombres casi iguales; primero las que llevan la palabra del dueño
+  const kw = k.value.trim();
+  const gs = grupos().map(mezcla);
+  const orden = [...mezcla(gs.filter((g) => kw && g[0].includes(cap(kw)))), ...mezcla(gs.filter((g) => !(kw && g[0].includes(cap(kw)))))];
+  const lista: string[] = [];
+  for (let vuelta = 0; lista.length < 12 && orden.some((g) => g.length > vuelta); vuelta++) {
+    for (const g of orden) { if (g[vuelta] && lista.length < 12) lista[lista.length] = g[vuelta]; }
+  }
+  out.replaceChildren(...lista.map((n) => { const li = document.createElement('li'); li.textContent = n; return li; }));
+}
+chips.forEach((b) => b.addEventListener('click', () => { chips.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); estilo = b.dataset.v!; generar(); }));
+document.getElementById('gn')!.addEventListener('submit', generar);
+document.getElementById('gn-otra')!.addEventListener('click', generar);
+generar();
+</script>

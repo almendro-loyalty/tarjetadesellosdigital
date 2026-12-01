@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import Herramientas from '../components/Herramientas.astro';
+import Guias from '../components/Guias.astro';
+---
+<Base
+  title="Guía para barberías y salones de uñas · Navaja & Esmalte"
+  description="Nombres, precios y clientes que vuelven: herramientas gratis y guías directas para tu barbería o tu salón de uñas. Sin registro."
+  path="/"
+  sticky
+>
+  <section class="hero">
+    <p class="kick">Guía del negocio de belleza</p>
+    <h1>Barberías y salones que se llenan solos</h1>
+    <p class="lead">Nombres, precios y marketing para barberías y salones de uñas. Herramientas que haces en un minuto y guías sin rodeos, escritas para quien trabaja con la navaja o con la lima.</p>
+    <a class="btn" href="/nombres-para-barberia/">Genera el nombre de tu barbería</a>
+  </section>
+
+  <section aria-labelledby="h-tools">
+    <h2 id="h-tools">Herramientas gratis</h2>
+    <p class="prosa">Corren en tu navegador, no piden registro y no guardan lo que escribes.</p>
+    <Herramientas />
+  </section>
+
+  <section class="prosa" aria-labelledby="h-guia">
+    <h2 id="h-guia">Lo que llena una silla</h2>
+    <p>Una barbería o un salón de uñas vive de lo mismo: gente que se sienta, sale contenta y vuelve. Todo lo demás —el letrero, las redes, la decoración— está para que eso pase más seguido. Esta es la lista corta que usamos en cada guía del sitio.</p>
+    <h3>1. Un nombre que se diga fácil</h3>
+    <p>Tu cliente te recomienda de boca en boca. Si el nombre no se puede decir en voz alta ni escribir en el buscador sin dudar, esa recomendación se pierde. Prueba ideas con el <a href="/nombres-para-barberia/">generador de nombres para barbería</a> o el de <a href="/nombres-para-salon-de-unas/">nombres para salón de uñas</a>, y antes de decidir búscalo en tu ciudad y en redes.</p>
+    <h3>2. Un precio que te pague</h3>
+    <p>El error más común es copiar el precio del local de enfrente. Ese local tiene otra renta, otro material y otro ritmo. Tu precio sale de tus números: lo que gastas en material por servicio, el tiempo que te toma y lo que quieres ganar por hora. La <a href="/cuanto-cobrar/">calculadora de cuánto cobrar</a> hace la cuenta contigo.</p>
+    <h3>3. Fotos que vendan tu trabajo</h3>
+    <p>Antes de sentarse en tu silla, la gente ve tu trabajo en el celular. Una foto con buena luz y fondo limpio vale más que diez con el espejo lleno de cosas. En la guía de <a href="/fotos-para-redes/">fotos para redes con el celular</a> te decimos cómo, sin equipo caro.</p>
+    <h3>4. Una agenda que no se te escape</h3>
+    <p>Una cita que no llega es una hora que ya no recuperas. Confirmar el día anterior, pedir anticipo en los servicios largos y tener una regla clara para cancelar baja esas pérdidas. Lo explicamos en la guía de <a href="/agenda-y-citas/">agenda, recordatorios y citas</a>.</p>
+    <h3>5. Clientes que vuelven sin que se los pidas cada vez</h3>
+    <p>El corte crece y el esmalte se levanta: tu cliente va a necesitar volver. La pregunta es si vuelve contigo. Una tarjeta de sellos con un premio que le importe y un mensaje en el momento justo hacen la diferencia. Con la herramienta <a href="/cada-cuanto-vuelve/">cada cuánto vuelve tu cliente</a> sabes cuántos sellos poner y cuándo escribirle.</p>
+  </section>
+
+  <section aria-labelledby="h-guias">
+    <h2 id="h-guias">Guías</h2>
+    <Guias />
+  </section>
+
+  <Almendro campaign="home" />
+</Base>

@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import GenNombres from '../components/GenNombres.astro';
+import Herramientas from '../components/Herramientas.astro';
+import { BARBERIA } from '../data/nombres';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Nombres para barbería', path: '/nombres-para-barberia/' }];
+---
+<Base
+  title="Nombres para barbería: generador con 12 ideas"
+  description="Elige un estilo —clásica, urbana, elegante, de barrio o con humor—, escribe tu nombre o tu barrio y te damos 12 nombres para tu barbería."
+  path="/nombres-para-barberia/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <section class="hero hero-sm">
+    <Migas items={migas} />
+    <h1>Generador de nombres para barbería</h1>
+    <p>Elige el estilo de tu barbería y, si quieres, escribe tu nombre, tu apodo o tu barrio. Salen 12 ideas; pide otra tanda las veces que quieras.</p>
+  </section>
+
+  <GenNombres estilos={BARBERIA} negocio="barbería" ejemploK="Toño" />
+
+  <article class="prosa">
+    <h2>Cómo elegir el nombre de tu barbería</h2>
+    <p>El generador te da ideas; la decisión es tuya. Pasa cada nombre que te guste por estas cinco preguntas. Si falla en dos, déjalo ir.</p>
+    <ol class="pasos-g">
+      <li><b>¿Se dice en voz alta sin deletrearlo?</b> La mayoría de tus clientes nuevos llegan porque alguien les dijo «ve con…». Si hay que explicar cómo se escribe, se pierde en el camino.</li>
+      <li><b>¿Cabe en el letrero y en la foto de perfil?</b> Un nombre de dos o tres palabras se lee de lejos y se ve completo en el círculo chico de las redes.</li>
+      <li><b>¿Dice qué haces?</b> «Barbería», «Barber» o «Cuts» en el nombre ayudan a que te encuentren en el mapa cuando alguien busca dónde cortarse cerca.</li>
+      <li><b>¿Te va a quedar si creces?</b> Si hoy eres tú solo y mañana son tres sillas, un nombre con tu apodo sigue funcionando; uno atado a una calle, quizá no si te mudas.</li>
+      <li><b>¿Está libre?</b> Búscalo en el mapa de tu ciudad, en redes y en el registro de marcas de tu país. Si ya existe una barbería con ese nombre cerca, elige otro antes de pagar el letrero.</li>
+    </ol>
+
+    <h2>Qué estilo le va a tu barbería</h2>
+    <div class="tabla"><table>
+      <thead><tr><th scope="col">Estilo</th><th scope="col">Le va a…</th><th scope="col">Cuídate de…</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Clásica</th><td>Navaja, toalla caliente, sillón de los de antes.</td><td>Sonar igual que todas. Súmale tu nombre o tu barrio.</td></tr>
+        <tr><th scope="row">Urbana</th><td>Degradados, diseños, música fuerte, clientela joven.</td><td>Palabras en inglés que tu cliente no sabe pronunciar.</td></tr>
+        <tr><th scope="row">Elegante</th><td>Citas, barba con ritual, bebida mientras esperas.</td><td>Prometer en el nombre algo que el local no da.</td></tr>
+        <tr><th scope="row">De barrio</th><td>La barbería de toda la vida, de puerta abierta.</td><td>Quedarte corto si abres una segunda sucursal.</td></tr>
+        <tr><th scope="row">Con humor</th><td>Un local con personalidad que se ríe de sí mismo.</td><td>Chistes que cansan a la tercera vez que los lees.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Ya tienes nombre. ¿Ahora qué?</h2>
+    <ul class="check">
+      <li>Pon el mismo nombre en el letrero, en redes y en el mapa. Igualito, sin variaciones.</li>
+      <li>Haz tu lista de precios con la <a href="/cuanto-cobrar/">calculadora de cuánto cobrar</a>: corte, barba y combos.</li>
+      <li>Saca fotos de tus primeros cortes desde el primer día; la guía de <a href="/fotos-para-redes/">fotos para redes</a> te dice cómo.</li>
+      <li>Piensa desde ya cómo vas a hacer que vuelvan: <a href="/cada-cuanto-vuelve/">calcula cada cuánto vuelve tu cliente</a> y cuántos sellos ponerle a tu tarjeta.</li>
+    </ul>
+  </article>
+
+  <section aria-labelledby="h-mas">
+    <h2 id="h-mas">Más herramientas</h2>
+    <Herramientas actual="/nombres-para-barberia/" />
+  </section>
+</Base>

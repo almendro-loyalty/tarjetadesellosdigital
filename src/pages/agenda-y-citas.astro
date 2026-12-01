@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Guias from '../components/Guias.astro';
+import Herramientas from '../components/Herramientas.astro';
+import { breadcrumbLd, howToLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Agenda y citas', path: '/agenda-y-citas/' }];
+const pasos = [
+  { name: 'Elige un solo lugar para tu agenda', text: 'Una libreta, el calendario del celular o una hoja: uno solo, donde anotas todas las citas.' },
+  { name: 'Bloquea tus tiempos reales', text: 'Aparta el tiempo que de verdad toma cada servicio, más unos minutos para limpiar entre clientes.' },
+  { name: 'Confirma el día anterior', text: 'Manda un mensaje corto con día, hora y servicio, y pide que respondan para confirmar.' },
+  { name: 'Pide anticipo en servicios largos', text: 'Un anticipo que se descuenta del total aparta el lugar y baja las citas que no llegan.' },
+  { name: 'Escribe tu regla de cancelación', text: 'Con cuánto tiempo se puede cambiar sin costo y qué pasa si no llega. Dila antes, no después.' },
+  { name: 'Ten una lista de espera', text: 'Anota a quien quería un horario lleno y escríbele cuando alguien cancele.' },
+];
+---
+<Base
+  title="Agenda de citas para barbería y salón de uñas"
+  description="Ordena la agenda de tu barbería o salón de uñas: tiempos reales, confirmaciones, anticipos, cancelaciones y lista de espera para perder menos citas."
+  path="/agenda-y-citas/"
+  ld={[breadcrumbLd(migas), howToLd('Cómo ordenar la agenda y bajar las citas que no llegan', '/agenda-y-citas/', pasos)]}
+>
+  <section class="hero hero-sm">
+    <Migas items={migas} />
+    <h1>Agenda, recordatorios y citas que no llegan</h1>
+    <p>Una silla vacía a la hora de una cita es tiempo que no vuelve. Así ordenas tu agenda y bajas las citas perdidas, sin pelear con nadie y sin depender de ninguna aplicación en particular.</p>
+  </section>
+
+  <article class="prosa">
+    <p class="lead">Da igual si usas una libreta, el calendario del celular o un sistema de citas: las reglas que funcionan son las mismas. Lo importante es que estén claras para ti y para tus clientes antes de que algo salga mal.</p>
+
+    <h2>Los seis pasos</h2>
+    <ol class="pasos-g">
+      {pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}
+    </ol>
+
+    <h2>1. Un solo lugar para tu agenda</h2>
+    <p>El problema más común no es que falten citas, sino que estén en tres lugares: unas en la libreta, otras en los mensajes y otras en la memoria. Así es como se agendan dos personas a la misma hora.</p>
+    <p>Elige un lugar y anota ahí todo, incluso lo que te piden en persona. Si trabajan dos o más en el local, que sea un lugar que todos vean. Para cada cita anota:</p>
+    <ul class="check">
+      <li>Nombre y teléfono del cliente.</li>
+      <li>Servicio (no es lo mismo «uñas» que «relleno de acrílicas con diseño»).</li>
+      <li>Hora de inicio y hora de fin.</li>
+      <li>Si dejó anticipo.</li>
+    </ul>
+
+    <h2>2. Tus tiempos reales</h2>
+    <p>Si un servicio te toma una hora y cuarto pero lo agendas en una hora, al final del día vas atrasada tres citas y alguien se va molesto. Durante una semana, mide de verdad cuánto te toma cada servicio, desde que el cliente se sienta hasta que dejas la mesa o la silla lista para el siguiente.</p>
+    <div class="tabla"><table>
+      <thead><tr><th scope="col">Servicio</th><th scope="col">Lo que mides</th><th scope="col">Lo que agendas</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Cada servicio</th><td>Tu promedio de la semana</td><td>Tu promedio + el tiempo de limpieza</td></tr>
+        <tr><th scope="row">Servicio con diseño</th><td>El servicio base + el diseño</td><td>Agéndalo como servicio aparte, más largo</td></tr>
+        <tr><th scope="row">Combo (corte y barba)</th><td>Los dos juntos, no la suma de cada uno</td><td>Su propio bloque</td></tr>
+        <tr><th scope="row">Cliente nuevo</th><td>Suele tomar más: preguntas, gustos, revisión</td><td>Un margen extra la primera vez</td></tr>
+      </tbody>
+    </table></div>
+    <p>Con esos minutos reales también puedes calcular bien tu precio en la <a href="/cuanto-cobrar/">calculadora de cuánto cobrar</a>.</p>
+
+    <h2>3. Confirmar el día anterior</h2>
+    <p>A veces quien no llega no lo hace a propósito: se le olvidó. Un mensaje el día anterior resuelve esos olvidos y, si alguien no puede, te enteras con tiempo para ofrecer el lugar a otra persona.</p>
+    <p>Un ejemplo para copiar:</p>
+    <blockquote class="caja"><p>«Hola, Laura. Te espero mañana jueves a las 4:00 para tu relleno de acrílicas. ¿Me confirmas con un sí? Si no puedes, dime hoy y te busco otro horario».</p></blockquote>
+    <p>Si no responde, escríbele una vez más en la mañana. Si sigue sin responder, decide con tu regla (paso 5) si guardas el lugar o se lo ofreces a tu lista de espera.</p>
+
+    <h2>4. Anticipo en los servicios largos</h2>
+    <p>Pedir un anticipo da pena al principio, pero es lo que más protege tu tiempo. El cliente que ya pagó una parte llega o cancela con tiempo. Algunas ideas para que no suene a desconfianza:</p>
+    <ul>
+      <li>Pídelo solo en los servicios largos o en los horarios más pedidos (los sábados, por ejemplo).</li>
+      <li>Explícalo como lo que es: «el anticipo aparta tu lugar y se descuenta del total».</li>
+      <li>Que sea fácil de pagar con los medios que ya usan tus clientes.</li>
+      <li>Di desde el principio qué pasa con el anticipo si cancela a tiempo y si no llega.</li>
+    </ul>
+
+    <h2>5. Tu regla de cancelación, por escrito</h2>
+    <p>Las discusiones por una cita perdida casi siempre pasan porque la regla no estaba clara. Escríbela una vez, ponla en tu perfil y mándala con cada confirmación. Que diga tres cosas:</p>
+    <ol>
+      <li><b>Con cuánta anticipación se puede cambiar o cancelar sin costo.</b> Tú eliges el plazo; que sea suficiente para que puedas llenar ese lugar.</li>
+      <li><b>Qué pasa si llega tarde.</b> Por ejemplo: después de cierto tiempo, se hace un servicio más corto o se cambia la cita.</li>
+      <li><b>Qué pasa si no llega.</b> Si pierde el anticipo o si la próxima vez se le pide anticipo completo.</li>
+    </ol>
+    <p>Aplícala igual a todos. Si haces excepciones, que sean porque tú quieres, no porque te dio pena decir que no.</p>
+
+    <h2>6. Lista de espera</h2>
+    <p>Cuando alguien te pide un horario que ya está lleno, no le digas solo «no hay». Anótalo: nombre, servicio y qué días le sirven. Cuando alguien cancele, esa lista llena el hueco en minutos y además el cliente siente que lo tuviste en cuenta.</p>
+
+    <h2>Recordatorios que no son de cita: que vuelvan</h2>
+    <p>Hasta aquí hablamos de las citas que ya están en la agenda. Pero el recordatorio que más dinero deja es el que le mandas a quien todavía no ha agendado: el cliente de corte que ya cumplió tres semanas, la clienta de gel a la que ya le toca.</p>
+    <p>Para eso necesitas saber cada cuánto vuelve cada uno. Con la herramienta <a href="/cada-cuanto-vuelve/">cada cuánto vuelve tu cliente</a> sacas el día exacto para escribirle y cuántos sellos ponerle a su tarjeta para que tenga un motivo más para volver contigo.</p>
+
+    <h2>Lo que conviene evitar</h2>
+    <ul>
+      <li><b>Agendar «más o menos a esa hora».</b> Cada cita, con hora exacta.</li>
+      <li><b>Llenar todos los huecos.</b> Deja un espacio al día para atrasos o para alguien que llega sin cita.</li>
+      <li><b>Cambiar la regla según el cliente.</b> Se nota y genera reclamos.</li>
+      <li><b>Responder mensajes durante un servicio.</b> Aparta dos o tres momentos al día para contestar y agendar.</li>
+    </ul>
+  </article>
+
+  <section aria-labelledby="h-mas">
+    <h2 id="h-mas">Herramientas</h2>
+    <Herramientas />
+    <h2>Más guías</h2>
+    <Guias actual="/agenda-y-citas/" />
+  </section>
+</Base>

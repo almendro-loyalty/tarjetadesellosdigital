@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Almendro from '../components/Almendro.astro';
+import Herramientas from '../components/Herramientas.astro';
+import { almendroUrl, breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Cada cuánto vuelve tu cliente', path: '/cada-cuanto-vuelve/' }];
+const SERV = [
+  { k: 'corte', l: 'Corte', p: '1 corte gratis' },
+  { k: 'barba', l: 'Barba', p: '1 arreglo de barba gratis' },
+  { k: 'acrilicas', l: 'Uñas acrílicas', p: '1 relleno gratis' },
+  { k: 'gel', l: 'Gel', p: '1 manicure en gel gratis' },
+  { k: 'pedicure', l: 'Pedicure', p: '1 pedicure gratis' },
+  { k: 'pestanas', l: 'Pestañas', p: '1 retoque de pestañas gratis' },
+];
+// Tabla de la regla: se calcula, no es un dato de mercado
+const sellos = (d: number) => Math.min(10, Math.max(4, Math.round(120 / d)));
+const recordatorio = (d: number) => Math.max(1, d - 2);
+const extrano = (d: number) => d + Math.max(3, Math.round(d * 0.5));
+const filas = [7, 10, 14, 21, 30, 45, 60].map((d) => ({ d, s: sellos(d), r: recordatorio(d), x: extrano(d) }));
+const href = almendroUrl('cada-cuanto-vuelve');
+---
+<Base
+  title="Cada cuánto vuelve tu cliente: sellos, premio y mensaje"
+  description="Pon cada cuántos días vuelve tu cliente de corte, barba, uñas o pestañas y te decimos cuántos sellos ponerle, qué premio y cuándo escribirle."
+  path="/cada-cuanto-vuelve/"
+  ld={[breadcrumbLd(migas)]}
+  sticky
+>
+  <section class="hero hero-sm">
+    <Migas items={migas} />
+    <h1>¿Cada cuánto vuelve tu cliente?</h1>
+    <p>Elige el servicio y escribe cada cuántos días vuelve tu cliente de siempre. Te decimos cuántos sellos poner en tu tarjeta, qué premio darle y qué día mandarle un mensaje.</p>
+  </section>
+
+  <form class="tool" id="cv" novalidate onsubmit="return false" aria-labelledby="cv-h">
+    <h2 id="cv-h">Tu servicio</h2>
+    <div class="campo">
+      <span class="lab" id="cv-sl">Servicio</span>
+      <div class="chips" role="group" aria-labelledby="cv-sl">
+        {SERV.map((s, i) => <button type="button" class="chip" data-v={s.k} data-l={s.l} data-p={s.p} aria-pressed={i === 0 ? 'true' : 'false'}>{s.l}</button>)}
+      </div>
+    </div>
+    <div class="campo">
+      <label for="cv-d">¿Cada cuántos días vuelve?</label>
+      <input type="number" id="cv-d" min="1" max="365" step="1" inputmode="numeric" placeholder="Escribe los días, por ejemplo 21">
+      <small>Si no lo sabes, abajo te explicamos cómo sacarlo de tu agenda en 10 minutos.</small>
+    </div>
+    <button type="submit" class="btn" id="cv-go">Calcular</button>
+    <p class="nota" id="cv-err" hidden>Escribe cuántos días pasan entre una visita y la siguiente (un número de 1 a 365).</p>
+
+    <div class="resultado" id="cv-res" hidden aria-live="polite">
+      <p class="lab" id="cv-t1"></p>
+      <p class="big" id="cv-n"></p>
+      <ul class="check">
+        <li id="cv-p"></li>
+        <li id="cv-ciclo"></li>
+        <li id="cv-r"></li>
+        <li id="cv-x"></li>
+      </ul>
+
+      <div class="trans" id="cv-trans">
+        <h3>¿Vas a llevar esos sellos en papel o de memoria?</h3>
+        <ul class="no">
+          <li>La tarjeta de papel se pierde: se queda en otra cartera y tu cliente empieza de cero.</li>
+          <li>Se daña: se moja, se dobla y el sello se borra.</li>
+          <li>No te deja datos: no sabes quién vuelve ni a quién llamar para que regrese.</li>
+        </ul>
+        <p class="lab">La digital no tiene esos problemas.</p>
+        <ul class="si">
+          <li>Vive en el celular de tu cliente: Apple Wallet o Google Wallet, sin descargar ninguna app.</li>
+          <li>Ves quién vuelve y quién dejó de venir.</li>
+          <li>Le mandas una notificación cuando quieres que vuelva.</li>
+        </ul>
+        <p class="lab">Usa estos mismos datos en el registro:</p>
+        <div class="chipcopia"><span id="cv-chip"></span><button type="button" class="btn mini" id="cv-copiar">Copiar</button></div>
+        <a class="btn cta" href={href} rel="sponsored noopener">Crea tu tarjeta digital · 7 días gratis →</a>
+        <p class="cta-n">Menos de $1 al día. Sin tarjeta de crédito.</p>
+      </div>
+    </div>
+  </form>
+
+  <article class="prosa">
+    <h2>Cómo sacar cada cuánto vuelve tu cliente</h2>
+    <p>No necesitas un sistema. Con tu agenda o tus mensajes de las últimas semanas alcanza:</p>
+    <ol class="pasos-g">
+      <li><b>Elige 10 clientes de los que vuelven.</b> Los que reconoces cuando entran.</li>
+      <li><b>Busca sus dos últimas visitas</b> para el mismo servicio y cuenta los días entre una y otra.</li>
+      <li><b>Suma los 10 números y divide entre 10.</b> Ese es tu promedio. Ponlo en la herramienta.</li>
+      <li><b>Hazlo por servicio.</b> El cliente de corte y el de barba no van al mismo ritmo, y en uñas tampoco el gel y el pedicure.</li>
+    </ol>
+
+    <h2>La regla que usa la herramienta</h2>
+    <p>Queremos que el premio llegue pronto para que el cliente lo sienta cerca, pero no tan pronto que regales tu trabajo. Por eso la herramienta busca que el premio llegue en unos cuatro meses de visitas normales, con un mínimo de 4 sellos y un máximo de 10:</p>
+    <ul>
+      <li><b>Sellos</b> = 120 ÷ días entre visitas, redondeado, entre 4 y 10.</li>
+      <li><b>Recordatorio</b> = 2 días antes de que le toque volver.</li>
+      <li><b>Mensaje de «te extrañamos»</b> = cuando ya pasó la mitad de su ciclo más sin que vuelva (mínimo 3 días después de que le tocaba).</li>
+    </ul>
+    <div class="tabla"><table>
+      <thead><tr><th scope="col">Vuelve cada…</th><th scope="col">Sellos</th><th scope="col">Recordatorio el día</th><th scope="col">«Te extrañamos» el día</th></tr></thead>
+      <tbody>
+        {filas.map((f) => <tr><th scope="row">{f.d} días</th><td>{f.s}</td><td>{f.r}</td><td>{f.x}</td></tr>)}
+      </tbody>
+    </table></div>
+    <p class="nota">Los días se cuentan desde su última visita. Es nuestra regla de trabajo, no una estadística: si tu premio es caro, súbele un sello; si es chico, bájale uno.</p>
+
+    <h2>Qué premio dar por servicio</h2>
+    <p>El mejor premio es el mismo servicio que el cliente ya compra: lo quiere, lo entiende y a ti te cuesta tu material y tu tiempo, no el precio completo.</p>
+    <div class="tabla"><table>
+      <thead><tr><th scope="col">Servicio</th><th scope="col">Premio que sugerimos</th><th scope="col">Otra opción</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Corte</th><td>1 corte gratis</td><td>Barba gratis con el siguiente corte</td></tr>
+        <tr><th scope="row">Barba</th><td>1 arreglo de barba gratis</td><td>Toalla caliente y aceite en la siguiente visita</td></tr>
+        <tr><th scope="row">Uñas acrílicas</th><td>1 relleno gratis</td><td>Diseño gratis en el siguiente set</td></tr>
+        <tr><th scope="row">Gel</th><td>1 manicure en gel gratis</td><td>Decoración gratis en dos uñas</td></tr>
+        <tr><th scope="row">Pedicure</th><td>1 pedicure gratis</td><td>Exfoliación extra en la siguiente visita</td></tr>
+        <tr><th scope="row">Pestañas</th><td>1 retoque de pestañas gratis</td><td>Retiro gratis cuando quiera cambiar</td></tr>
+      </tbody>
+    </table></div>
+    <p>¿Cuánto te cuesta de verdad ese premio? Calcula el costo real del servicio con la <a href="/cuanto-cobrar/">calculadora de cuánto cobrar</a>.</p>
+
+    <h2>Qué decir en cada mensaje</h2>
+    <p>Corto, con su nombre y con una sola cosa que hacer. Dos ejemplos para copiar y ajustar:</p>
+    <ul class="check">
+      <li><b>Recordatorio:</b> «Hola, Carlos. Ya van tres semanas desde tu último corte. ¿Te aparto el sábado? Te faltan 2 sellos para el corte gratis».</li>
+      <li><b>Te extrañamos:</b> «Hola, Ana. Hace rato no te vemos por aquí. Tu tarjeta sigue con 4 sellos; esta semana tengo lugar el jueves y el viernes».</li>
+    </ul>
+    <p>Si quieres ordenar también los recordatorios de las citas que ya están en tu agenda, lee la guía de <a href="/agenda-y-citas/">agenda, recordatorios y citas que no llegan</a>.</p>
+  </article>
+
+  <Almendro campaign="transicion" ampliada />
+
+  <section aria-labelledby="h-mas">
+    <h2 id="h-mas">Más herramientas</h2>
+    <Herramientas actual="/cada-cuanto-vuelve/" />
+  </section>
+</Base>
+<script>
+const g = (id: string) => document.getElementById(id)!;
+const chips = [...document.querySelectorAll<HTMLButtonElement>('#cv .chip')];
+let sel = chips[0];
+const sellos = (d: number) => Math.min(10, Math.max(4, Math.round(120 / d)));
+function calcular() {
+  const d = Math.round(parseFloat((g('cv-d') as HTMLInputElement).value));
+  if (!isFinite(d) || d < 1 || d > 365) { g('cv-err').hidden = false; return; }
+  g('cv-err').hidden = true;
+  const n = sellos(d), l = sel.dataset.l!, p = sel.dataset.p!;
+  const r = Math.max(1, d - 2), x = d + Math.max(3, Math.round(d * 0.5)), ciclo = n * d;
+  g('cv-t1').textContent = `${l}: tu cliente vuelve cada ${d} días`;
+  g('cv-n').textContent = `${n} sellos`;
+  g('cv-p').textContent = `Premio: ${p}.`;
+  g('cv-ciclo').textContent = `Con una visita cada ${d} días, llega al premio en unos ${ciclo} días (${(ciclo / 30).toFixed(1).replace('.0', '')} meses).`;
+  g('cv-r').textContent = `Recordatorio: mándale una notificación el día ${r} después de su última visita.`;
+  g('cv-x').textContent = `Si el día ${x} no ha vuelto, mándale un mensaje de «te extrañamos».`;
+  g('cv-chip').textContent = `${l} · ${n} sellos · ${p}`;
+  g('cv-copiar').textContent = 'Copiar';
+  g('cv-res').hidden = false;
+}
+chips.forEach((b) => b.addEventListener('click', () => { chips.forEach((c) => c.setAttribute('aria-pressed', String(c === b))); sel = b; if ((g('cv-d') as HTMLInputElement).value) calcular(); }));
+g('cv').addEventListener('submit', calcular);
+g('cv-copiar').addEventListener('click', async () => {
+  const chip = g('cv-chip');
+  try { await navigator.clipboard.writeText(chip.textContent || ''); g('cv-copiar').textContent = 'Copiado'; }
+  catch { const rg = document.createRange(); rg.selectNodeContents(chip); const s = getSelection(); s?.removeAllRanges(); s?.addRange(rg); }
+});
+</script>

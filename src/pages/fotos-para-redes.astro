@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Guias from '../components/Guias.astro';
+import Herramientas from '../components/Herramientas.astro';
+import { breadcrumbLd, howToLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Fotos para redes', path: '/fotos-para-redes/' }];
+const pasos = [
+  { name: 'Limpia el lente y el fondo', text: 'Pasa un paño por el lente del celular y deja detrás solo un fondo liso: pared, tela o cartulina.' },
+  { name: 'Busca luz pareja', text: 'Ponte frente a una ventana sin sol directo o usa tu lámpara de trabajo de frente, nunca detrás.' },
+  { name: 'Elige el ángulo del servicio', text: 'Uñas: mano relajada, de lado y desde arriba. Corte: perfil, nuca y frente. Barba: de tres cuartos.' },
+  { name: 'Toma varias y no uses zoom', text: 'Acércate con el cuerpo en vez de hacer zoom y toma varias fotos para elegir la mejor.' },
+  { name: 'Edita poco', text: 'Ajusta solo brillo y recorte. No cambies el color del esmalte ni alises la piel de más.' },
+  { name: 'Publica con contexto', text: 'Di el servicio, cuánto dura y cómo se agenda. Pide permiso a tu cliente antes de mostrar su cara.' },
+];
+---
+<Base
+  title="Fotos de uñas y cortes con el celular para redes"
+  description="Cómo sacar fotos de tu trabajo de uñas, corte o barba con el celular: luz, fondo, ángulos, antes y después, edición y qué escribir al publicar."
+  path="/fotos-para-redes/"
+  ld={[breadcrumbLd(migas), howToLd('Cómo sacar fotos de tu trabajo con el celular para redes', '/fotos-para-redes/', pasos)]}
+>
+  <section class="hero hero-sm">
+    <Migas items={migas} />
+    <h1>Fotos de tu trabajo con el celular</h1>
+    <p>Tu próximo cliente ya vio tu trabajo antes de escribirte. Así sacas fotos de uñas, cortes y barbas que se vean como son, sin cámara ni estudio.</p>
+  </section>
+
+  <article class="prosa">
+    <p class="lead">No necesitas un celular nuevo ni un aro de luz caro. Necesitas tres cosas que ya tienes: un fondo limpio, luz pareja y el hábito de sacar la foto antes de que tu cliente se levante de la silla. Lo demás es práctica.</p>
+
+    <h2>Los seis pasos</h2>
+    <ol class="pasos-g">
+      {pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}
+    </ol>
+
+    <h2>La luz: lo que más cambia una foto</h2>
+    <p>Una foto oscura o con sombras duras hace ver un trabajo bueno como uno regular. Antes de cambiar de celular, cambia de luz.</p>
+    <ul class="check">
+      <li><b>Luz de ventana, sin sol directo.</b> Es la más pareja. Pon a tu cliente de frente o de lado a la ventana, nunca de espaldas.</li>
+      <li><b>Tu lámpara de trabajo, de frente.</b> Si es de noche, usa la luz con la que trabajas. Que ilumine de frente y no desde arriba, para que no deje sombras bajo los dedos o la nariz.</li>
+      <li><b>Una sola luz.</b> Si mezclas la luz amarilla del techo con la blanca de la lámpara, el esmalte cambia de color en la foto. Apaga la que sobra.</li>
+      <li><b>Sin flash.</b> Aplana el color y hace brillar el gel como un espejo.</li>
+    </ul>
+
+    <h2>El fondo: que no compita con tu trabajo</h2>
+    <p>Lo que está detrás de la mano o de la cabeza también sale en la foto: el bote de basura, los cables, la toalla manchada. Ten listo un fondo fijo:</p>
+    <ul>
+      <li><b>Uñas:</b> una tela o cartulina lisa sobre la mesa, de un color que no pelee con el esmalte. Un neutro (blanco roto, gris, negro) va con casi todo.</li>
+      <li><b>Barbería:</b> una pared lisa detrás de la silla o una capa de un solo color. Si tu local tiene una pared con tu nombre, úsala: es publicidad gratis en cada foto.</li>
+    </ul>
+
+    <h2>Ángulos que funcionan por servicio</h2>
+    <div class="tabla"><table>
+      <thead><tr><th scope="col">Servicio</th><th scope="col">Fotos que no pueden faltar</th><th scope="col">Evita</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Uñas (mano)</th><td>Mano relajada de lado; dedos juntos desde arriba; un detalle de cerca del diseño.</td><td>Puño cerrado; dedos muy abiertos; piel con restos de producto.</td></tr>
+        <tr><th scope="row">Pedicure</th><td>Pies juntos desde arriba, sobre toalla limpia.</td><td>Fondo de piso o de baño.</td></tr>
+        <tr><th scope="row">Corte</th><td>Perfil de los dos lados, nuca y frente, a la altura de la cabeza.</td><td>Foto desde abajo; espejo lleno de cosas.</td></tr>
+        <tr><th scope="row">Degradado</th><td>Lado y nuca de cerca, con luz de costado para que se vea la transición.</td><td>Luz de frente, que borra el degradado.</td></tr>
+        <tr><th scope="row">Barba</th><td>Tres cuartos de perfil; línea del cuello de cerca.</td><td>Cara de frente con la boca abierta.</td></tr>
+        <tr><th scope="row">Pestañas</th><td>Ojos cerrados de cerca y luego abiertos mirando hacia abajo.</td><td>Flash, que se refleja en el ojo.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>El antes y después que sí se guarda</h2>
+    <p>Un antes y después bien hecho es de las publicaciones que más dicen de tu trabajo, pero solo si se ve justo. Para que lo sea:</p>
+    <ol>
+      <li>Saca el «antes» con la misma luz, el mismo fondo y el mismo ángulo que vas a usar en el «después».</li>
+      <li>Marca en el piso o en la mesa dónde estaba la mano o la silla, para repetir la posición.</li>
+      <li>No edites solo el «después»: si ajustas brillo, ajusta los dos igual.</li>
+      <li>Ponlos lado a lado o en dos fotos seguidas, siempre en el mismo orden: primero antes, después el resultado.</li>
+    </ol>
+
+    <h2>Edita poco y con cuidado</h2>
+    <p>Tu cliente va a comparar la foto con lo que le hagas. Si la foto miente, pierdes la confianza en la primera visita.</p>
+    <ul>
+      <li>Ajusta brillo, contraste y recorte. Endereza la foto si quedó chueca.</li>
+      <li>No cambies el tono del esmalte. Si en la foto se ve distinto, ajusta la luz y vuelve a sacarla.</li>
+      <li>No borres cutículas mal hechas ni líneas torcidas: corrígelas en la mano.</li>
+      <li>Usa siempre el mismo estilo de edición para que tu perfil se vea ordenado.</li>
+    </ul>
+
+    <h2>Permiso y cuidado con tu cliente</h2>
+    <p>Antes de mostrar una cara, pregunta. Muchos clientes dicen que sí si les explicas para qué es, y otros prefieren que solo se vea la nuca o las manos. Respeta lo que te digan y no publiques datos como su nombre completo o dónde vive. Si un cliente te pide que borres una foto, bórrala.</p>
+
+    <h2>Qué escribir al publicar</h2>
+    <p>La foto atrae; el texto convierte. Tres datos bastan:</p>
+    <ul class="check">
+      <li><b>Qué es:</b> «Set de acrílicas, largo medio, con diseño en dos uñas» o «Degradado bajo con barba».</li>
+      <li><b>Cuánto dura el servicio:</b> para que la clienta sepa cuánto tiempo apartar.</li>
+      <li><b>Cómo agendar:</b> un número o un mensaje directo. Sin eso, la foto termina en un «me gusta» y nada más.</li>
+    </ul>
+    <p>Si te piden precio, tenlo calculado con la <a href="/cuanto-cobrar/">calculadora de cuánto cobrar</a>. Y cuando ese cliente nuevo llegue, haz que vuelva: <a href="/cada-cuanto-vuelve/">calcula cada cuánto vuelve</a> y dale su tarjeta de sellos desde la primera visita.</p>
+
+    <h2>Un hábito, no una sesión</h2>
+    <p>Los perfiles que mejor muestran un trabajo no se hacen en una tarde de fotos: se hacen sacando una foto buena de cada servicio que te guste, todos los días. Deja el fondo y la luz siempre listos en tu lugar de trabajo para que la foto tome menos de un minuto. En un mes tendrás más material del que puedes publicar.</p>
+  </article>
+
+  <section aria-labelledby="h-mas">
+    <h2 id="h-mas">Herramientas</h2>
+    <Herramientas />
+    <h2>Más guías</h2>
+    <Guias actual="/fotos-para-redes/" />
+  </section>
+</Base>

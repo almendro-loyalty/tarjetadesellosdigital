@@ -1,0 +1,9 @@
+---
+import { HERRAMIENTAS } from '../data/site';
+interface Props { actual?: string }
+const { actual } = Astro.props;
+const lista = HERRAMIENTAS.filter((h) => h.href !== actual);
+---
+<ul class="tools">
+  {lista.map((h) => <li><a href={h.href}><b>{h.t}</b><span>{h.d}</span></a></li>)}
+</ul>

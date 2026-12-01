@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Guias from '../components/Guias.astro';
+import { breadcrumbLd, howToLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Negocio de uñas', path: '/negocio-de-unas/' }];
+const pasos = [
+  { name: 'Decide qué servicios vas a ofrecer', text: 'Empieza con pocos servicios que hagas muy bien y súmale otros cuando tengas clientas fijas.' },
+  { name: 'Arma tu mesa de trabajo', text: 'Mesa firme, buena luz blanca, silla cómoda para ti y para la clienta, ventilación y un lugar para desinfectar.' },
+  { name: 'Calcula tus precios', text: 'Saca el costo de material por servicio, tu tiempo y tus gastos fijos, y ponle una ganancia encima.' },
+  { name: 'Ponle nombre y muéstrate', text: 'Elige un nombre corto, abre tus redes con fotos de tu trabajo y aparece en el mapa de tu ciudad.' },
+  { name: 'Ordena tu agenda', text: 'Trabaja con cita, confirma el día anterior y ten una regla clara para cancelaciones.' },
+  { name: 'Haz que tus clientas vuelvan', text: 'Calcula cada cuánto vuelve cada clienta, dale una tarjeta de sellos y escríbele cuando le toque.' },
+];
+---
+<Base
+  title="Negocio de uñas: cómo empezarlo y hacerlo crecer"
+  description="Guía para poner un negocio de uñas en casa o en local: servicios, mesa de trabajo, precios, nombre, fotos, agenda y clientas que vuelven."
+  path="/negocio-de-unas/"
+  ld={[breadcrumbLd(migas), howToLd('Cómo empezar y hacer crecer un negocio de uñas', '/negocio-de-unas/', pasos)]}
+>
+  <section class="hero hero-sm">
+    <Migas items={migas} />
+    <h1>Cómo empezar y crecer tu negocio de uñas</h1>
+    <p>De la mesa en la sala de tu casa al salón con la agenda llena. Seis pasos, en orden, sin cifras inventadas ni recetas mágicas.</p>
+  </section>
+
+  <article class="prosa">
+    <p class="lead">Un negocio de uñas tiene una ventaja que pocos negocios tienen: la clienta tiene que volver. El esmalte se levanta, la uña crece, el gel se retira. Si haces bien tu trabajo y la tratas bien, el negocio se construye solo, clienta por clienta. Esta guía te lleva por los seis pasos que más pesan.</p>
+
+    <nav class="caja" aria-label="Contenido de la guía">
+      <h2>En esta guía</h2>
+      <ol>
+        {pasos.map((p, i) => <li><a href={`#paso-${i + 1}`}>{p.name}</a></li>)}
+      </ol>
+    </nav>
+
+    <h2 id="paso-1">1. Decide qué servicios vas a ofrecer</h2>
+    <p>El error de muchas que empiezan es anunciar todo: acrílicas, gel, esculpidas, pedicure, pestañas, cejas. Al principio es mejor tener pocos servicios que hagas muy bien, porque cada foto que publiques va a ser tu carta de presentación.</p>
+    <p>Una forma de decidir:</p>
+    <ul class="check">
+      <li><b>Lo que ya dominas.</b> El servicio que te sale rápido y parejo es tu servicio estrella.</li>
+      <li><b>Lo que te piden.</b> Pregunta a tus primeras clientas qué se hacen y cada cuánto. Esa respuesta te dice qué servicio te va a dar visitas seguidas.</li>
+      <li><b>Lo que puedes sostener.</b> Cada servicio nuevo es material nuevo que comprar y guardar. Súmalos de a uno.</li>
+    </ul>
+    <p>Cuando tengas clientas fijas, el siguiente servicio sale solo: es el que tus propias clientas te piden.</p>
+
+    <h2 id="paso-2">2. Arma tu mesa de trabajo</h2>
+    <p>No hace falta un local para empezar, pero sí un lugar que se vea limpio y en el que puedas trabajar horas sin lastimarte la espalda. Esta es la lista mínima, sin marcas ni precios porque cambian por país: pide al menos tres cotizaciones de cada cosa antes de comprar.</p>
+    <div class="tabla"><table>
+      <thead><tr><th scope="col">Qué</th><th scope="col">Para qué</th><th scope="col">Qué revisar al comprar</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mesa firme</th><td>Que la mano de la clienta no se mueva.</td><td>Altura cómoda para tus codos; superficie fácil de limpiar.</td></tr>
+        <tr><th scope="row">Lámpara de luz blanca</th><td>Ver bien el detalle y sacar fotos sin sombras.</td><td>Que puedas moverla y que no caliente la mano.</td></tr>
+        <tr><th scope="row">Dos sillas cómodas</th><td>Tú pasas horas sentada; tu clienta también.</td><td>Respaldo para ti; altura pareja con la de la clienta.</td></tr>
+        <tr><th scope="row">Lámpara para secar gel</th><td>Curar el gel o el semipermanente.</td><td>Que sea compatible con los productos que vas a usar.</td></tr>
+        <tr><th scope="row">Ventilación o extractor</th><td>Los olores y el polvo del limado.</td><td>Que saque el aire hacia afuera, no que solo lo mueva.</td></tr>
+        <tr><th scope="row">Rincón de limpieza</th><td>Lavar y desinfectar herramientas entre clientas.</td><td>Recipientes con tapa y un lugar seco para guardar lo limpio.</td></tr>
+        <tr><th scope="row">Organizador de esmaltes</th><td>Que la clienta elija color sin que tú busques.</td><td>A la vista y lejos del sol.</td></tr>
+      </tbody>
+    </table></div>
+    <p>La limpieza no es un detalle: es lo que tu clienta ve primero. Que vea que abres una lima nueva o que tus herramientas salen de un recipiente cerrado le dice más que cualquier publicación.</p>
+
+    <h2 id="paso-3">3. Calcula tus precios</h2>
+    <p>Copiar el precio de otro salón es la forma más rápida de trabajar mucho y ganar poco. Ese salón tiene otra renta, otro material y otro ritmo. Tu precio tiene que salir de tus números:</p>
+    <ol>
+      <li><b>Material por servicio:</b> lo que cuesta cada producto dividido entre los servicios que te rinde, más los desechables.</li>
+      <li><b>Tu tiempo:</b> los minutos que tardas por lo que quieres ganar por hora.</li>
+      <li><b>Gastos fijos:</b> renta, luz, agua e internet del mes, repartidos entre los servicios que haces en el mes.</li>
+      <li><b>Ganancia del negocio:</b> un porcentaje encima para reponer equipo y aguantar un mes flojo.</li>
+    </ol>
+    <p>La <a href="/cuanto-cobrar/">calculadora de cuánto cobrar</a> hace la cuenta por ti y te dice el precio mínimo por debajo del cual pierdes dinero. Calcula aparte el set nuevo, el relleno, el retiro y los diseños: son servicios distintos aunque la clienta los vea como «hacerse las uñas».</p>
+
+    <h2 id="paso-4">4. Ponle nombre y muéstrate</h2>
+    <p>Tu nombre va a estar debajo de cada foto. Que sea corto, que diga «uñas» o «nails» y que esté libre en tu ciudad. Si no se te ocurre, usa el <a href="/nombres-para-salon-de-unas/">generador de nombres para salón de uñas</a>.</p>
+    <p>Después, tres lugares donde tienes que aparecer:</p>
+    <ul class="check">
+      <li><b>Tus redes,</b> con fotos de tu trabajo y no de catálogos. Una foto tuya mal iluminada vende menos que una bien hecha, pero vende más que una ajena. En la guía de <a href="/fotos-para-redes/">fotos para redes con el celular</a> te decimos cómo hacerlas bien.</li>
+      <li><b>El mapa de tu ciudad,</b> con dirección (o zona, si trabajas en casa), horario y teléfono. Quien busca «uñas cerca de mí» te tiene que encontrar.</li>
+      <li><b>La boca de tus clientas.</b> Pídeles que te etiqueten cuando suban la foto de sus uñas y que te dejen una reseña.</li>
+    </ul>
+
+    <h2 id="paso-5">5. Ordena tu agenda</h2>
+    <p>En uñas, el tiempo es lo que vendes. Una clienta que no llega es una hora y media que ya no recuperas. Tres reglas que cambian todo:</p>
+    <ul>
+      <li><b>Trabaja con cita.</b> Aunque al principio aceptes a quien llegue, en cuanto tengas clientas fijas pásalas a cita.</li>
+      <li><b>Confirma el día anterior.</b> Un mensaje corto con la hora y el servicio. Si no responde, ofrece ese lugar a otra.</li>
+      <li><b>Pide anticipo en los servicios largos.</b> Y di de antemano qué pasa si cancela tarde.</li>
+    </ul>
+    <p>Todo esto está explicado paso a paso, con mensajes listos para copiar, en la guía de <a href="/agenda-y-citas/">agenda, recordatorios y citas que no llegan</a>.</p>
+
+    <h2 id="paso-6">6. Haz que tus clientas vuelvan</h2>
+    <p>Este es el paso que separa a un negocio de uñas que crece de uno que siempre está buscando clientas nuevas. Conseguir a una clienta nueva cuesta publicaciones, tiempo y a veces descuentos. Que una clienta que ya te conoce vuelva cuesta un mensaje.</p>
+    <p>Lo que funciona:</p>
+    <ol>
+      <li><b>Saber cada cuánto vuelve.</b> No todas al mismo ritmo: la de gel no es la de pedicure. Calcúlalo con la herramienta <a href="/cada-cuanto-vuelve/">cada cuánto vuelve tu clienta</a>.</li>
+      <li><b>Darle una tarjeta de sellos.</b> Con un premio que quiera: un relleno, un manicure, un diseño. La herramienta te sugiere cuántos sellos según su ritmo.</li>
+      <li><b>Escribirle cuando le toca.</b> Un recordatorio dos días antes de su fecha y, si se pasa, un mensaje de «te extrañamos».</li>
+      <li><b>Agendarle la siguiente antes de que se vaya.</b> La forma más simple de que vuelva es que salga con la próxima cita ya puesta.</li>
+    </ol>
+    <p>Si llevas los sellos en papel, se pierden en otra cartera; si los llevas de memoria, se te olvidan. Por eso en la herramienta te mostramos cómo llevarlos en el celular de tu clienta.</p>
+
+    <h2>Errores que vemos seguido</h2>
+    <ul>
+      <li><b>Bajar el precio para llenar la agenda.</b> Llena la agenda con gente que se va cuando otra cobre menos. Mejor llénala con clientas que vuelven.</li>
+      <li><b>Publicar solo cuando hay tiempo.</b> Saca una foto de cada trabajo que te guste, en el momento; publícalas después.</li>
+      <li><b>No anotar nada.</b> Nombre, teléfono, servicio, color y fecha de cada clienta. Con eso puedes escribirle cuando le toca y recordarle el color que le gustó.</li>
+      <li><b>Regalar diseños sin cobrar el tiempo.</b> Cada diseño es tiempo de tu silla: cóbralo.</li>
+    </ul>
+  </article>
+
+  <section aria-labelledby="h-mas">
+    <h2 id="h-mas">Sigue leyendo</h2>
+    <Guias actual="/negocio-de-unas/" />
+  </section>
+</Base>

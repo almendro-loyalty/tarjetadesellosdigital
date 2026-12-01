@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Herramientas from '../components/Herramientas.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Cuánto cobrar', path: '/cuanto-cobrar/' }];
+---
+<Base
+  title="Cuánto cobrar por uñas acrílicas, corte o barba"
+  description="Calcula el precio de cada servicio de tu salón o barbería desde tu material, tus minutos, tus gastos del mes y lo que quieres ganar. En tu moneda."
+  path="/cuanto-cobrar/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <section class="hero hero-sm">
+    <Migas items={migas} />
+    <h1>Calculadora: cuánto cobrar por cada servicio</h1>
+    <p>Uñas acrílicas, gel, corte, barba o pestañas: tu precio sale de tus números, no del local de enfrente. Pon los tuyos y la cuenta se hace sola.</p>
+  </section>
+
+  <form class="tool" id="cc" onsubmit="return false" aria-labelledby="cc-h">
+    <h2 id="cc-h">Tus números</h2>
+    <p class="nota">Todo va en tu moneda. Los números que ya aparecen son un ejemplo para que veas cómo funciona: cámbialos por los tuyos.</p>
+    <div class="campo"><label for="cc-s">Servicio</label><input type="text" id="cc-s" value="Uñas acrílicas" maxlength="40"></div>
+    <div class="dos">
+      <div class="campo"><label for="cc-m">Material por servicio</label><input type="number" id="cc-m" min="0" step="any" inputmode="decimal" value="40"><small>Lo que se gasta en un servicio (ve abajo cómo sacarlo).</small></div>
+      <div class="campo"><label for="cc-t">Minutos que te toma</label><input type="number" id="cc-t" min="1" step="1" inputmode="numeric" value="90"><small>Desde que se sienta hasta que se levanta.</small></div>
+      <div class="campo"><label for="cc-h2">Lo que quieres ganar por hora</label><input type="number" id="cc-h2" min="0" step="any" inputmode="decimal" value="80"><small>Tu pago por tu trabajo, como si fueras tu empleada o tu empleado.</small></div>
+      <div class="campo"><label for="cc-g">Gastos fijos del mes</label><input type="number" id="cc-g" min="0" step="any" inputmode="decimal" value="6000"><small>Renta, luz, agua, internet, limpieza.</small></div>
+      <div class="campo"><label for="cc-n">Servicios que haces al mes</label><input type="number" id="cc-n" min="1" step="1" inputmode="numeric" value="100"><small>Todos, no solo de este tipo.</small></div>
+      <div class="campo"><label for="cc-p">Ganancia del negocio (%)</label><input type="number" id="cc-p" min="0" step="1" inputmode="numeric" value="20"><small>Lo que queda para crecer, reponer equipo o un mes flojo.</small></div>
+    </div>
+    <button type="submit" class="btn">Calcular precio</button>
+    <div class="resultado" aria-live="polite">
+      <p class="lab" id="cc-r1">Precio sugerido</p>
+      <p class="big" id="cc-precio">—</p>
+      <p id="cc-piso"></p>
+      <div class="tabla"><table>
+        <tbody>
+          <tr><th scope="row">Material</th><td id="cc-a"></td></tr>
+          <tr><th scope="row">Tu tiempo</th><td id="cc-b"></td></tr>
+          <tr><th scope="row">Parte de los gastos fijos</th><td id="cc-c"></td></tr>
+          <tr><th scope="row">Costo real del servicio</th><td id="cc-d"></td></tr>
+          <tr><th scope="row">Ganancia del negocio</th><td id="cc-e"></td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota">Redondeamos hacia arriba a un número fácil de cobrar. ¿Y si tu clienta vuelve seguido? Mira <a href="/cada-cuanto-vuelve/">cada cuánto vuelve</a> y cuántos sellos ponerle a tu tarjeta.</p>
+    </div>
+  </form>
+
+  <article class="prosa">
+    <h2>Cómo funciona la cuenta</h2>
+    <p>Todo servicio tiene tres costos y una ganancia. La calculadora los suma así:</p>
+    <ol class="pasos-g">
+      <li><b>Material.</b> Lo que se gasta en ese servicio: producto, desechables, algodón, toallas que lavas.</li>
+      <li><b>Tu tiempo.</b> Los minutos del servicio divididos entre 60 y multiplicados por lo que quieres ganar por hora.</li>
+      <li><b>Gastos fijos.</b> Lo que pagas al mes aunque no entre nadie, repartido entre todos los servicios que haces al mes.</li>
+      <li><b>Ganancia del negocio.</b> Un porcentaje encima del costo real. Es distinto de tu pago por hora: es lo que le queda al negocio.</li>
+    </ol>
+    <p>El <b>costo real</b> es tu piso: si cobras menos, ese servicio te cuesta dinero. El <b>precio sugerido</b> es el costo real más la ganancia del negocio, redondeado.</p>
+
+    <h2>Cómo sacar el material por servicio</h2>
+    <p>Es el dato que casi nadie tiene y el que más cambia el precio. La forma más simple:</p>
+    <ol>
+      <li>Toma un producto que usas en el servicio (por ejemplo, un frasco de monómero o de gel).</li>
+      <li>Apunta lo que te costó y cuenta cuántos servicios haces hasta que se acaba.</li>
+      <li>Divide: precio del frasco ÷ servicios que te rindió = costo de ese producto por servicio.</li>
+      <li>Repite con cada producto y suma. Agrega los desechables de un servicio (lima, palitos, guantes, algodón).</li>
+    </ol>
+    <p>Hazlo una vez y anótalo. Vuelve a hacerlo cuando cambies de proveedor o te suban un producto.</p>
+
+    <h2>El precio de las uñas acrílicas</h2>
+    <p>Las acrílicas son el servicio donde más se nota cobrar a ojo, porque el material y el tiempo cambian mucho según el largo y el diseño. En vez de buscar «cuánto cobran las demás», arma tu precio por partes:</p>
+    <ul class="check">
+      <li><b>Set nuevo y relleno son dos servicios distintos.</b> Toman tiempos distintos y gastan material distinto: calcula cada uno por separado.</li>
+      <li><b>El largo cambia el material.</b> Si haces largos muy distintos, calcula uno corto y uno largo y ponles dos precios.</li>
+      <li><b>El diseño es tiempo.</b> Cobra los diseños aparte, por uña o por mano, con la misma cuenta: minutos extra × tu pago por hora + material extra.</li>
+      <li><b>Retirar también cuesta.</b> Si quitas acrílico de otro salón, es tiempo y material: dale su propio precio.</li>
+    </ul>
+    <p>Lo mismo aplica a la barbería: corte, barba y corte con barba son tres servicios. El combo puede costar menos que la suma porque ahorras tiempo entre uno y otro, pero que nunca quede debajo de su costo real.</p>
+
+    <h2>Ejemplo de lista armada con la calculadora</h2>
+    <p>Ejemplo, en tu moneda, con los mismos gastos fijos y pago por hora de arriba (6,000 al mes, 100 servicios, 80 por hora, 20 % de ganancia). Cambia los números y la lista cambia contigo.</p>
+    <div class="tabla"><table>
+      <thead><tr><th scope="col">Servicio (ejemplo)</th><th scope="col">Material</th><th scope="col">Minutos</th><th scope="col">Costo real</th><th scope="col">Precio sugerido</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Set de acrílicas</th><td>40</td><td>90</td><td>220</td><td>270</td></tr>
+        <tr><th scope="row">Relleno de acrílicas</th><td>25</td><td>60</td><td>165</td><td>200</td></tr>
+        <tr><th scope="row">Manicure en gel</th><td>20</td><td>45</td><td>140</td><td>170</td></tr>
+        <tr><th scope="row">Corte</th><td>5</td><td>30</td><td>105</td><td>130</td></tr>
+        <tr><th scope="row">Barba</th><td>8</td><td>20</td><td>94.67</td><td>120</td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota">Cuenta del set de acrílicas: 40 de material + (90 ÷ 60 × 80) de tiempo + (6,000 ÷ 100) de gastos fijos = 220; más 20 % = 264, redondeado a 270.</p>
+
+    <h2>Cuándo revisar tus precios</h2>
+    <ul>
+      <li>Cuando te suba la renta o un producto que usas en casi todos los servicios.</li>
+      <li>Cuando tu agenda esté llena varias semanas seguidas: es señal de que puedes cobrar más por tu tiempo.</li>
+      <li>Cuando un servicio te tome mucho más de lo que creías. Mide los minutos de verdad durante una semana.</li>
+    </ul>
+    <p>Para que la agenda se llene con gente que vuelve, lee la guía de <a href="/agenda-y-citas/">agenda y citas</a> y, si eres de uñas, la de <a href="/negocio-de-unas/">cómo crecer tu negocio de uñas</a>.</p>
+  </article>
+
+  <section aria-labelledby="h-mas">
+    <h2 id="h-mas">Más herramientas</h2>
+    <Herramientas actual="/cuanto-cobrar/" />
+  </section>
+</Base>
+<script>
+const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+const num = (id: string) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; };
+const fmt = (v: number) => v.toLocaleString('es-MX', { maximumFractionDigits: 2 });
+const redondea = (p: number) => { if (p <= 0) return 0; const step = Math.pow(10, Math.max(0, Math.floor(Math.log10(p)) - 1)); return Math.ceil(p / step - 1e-9) * step; };
+function calcular() {
+  const m = num('cc-m'), t = num('cc-t'), h = num('cc-h2'), g = num('cc-g'), n = Math.max(1, num('cc-n')), pct = num('cc-p');
+  const tiempo = (t / 60) * h, fijo = g / n, costo = m + tiempo + fijo, gan = costo * pct / 100, precio = redondea(costo + gan);
+  const s = ($('cc-s').value || 'este servicio').trim();
+  $('cc-r1').textContent = `Precio sugerido para ${s}`;
+  $('cc-precio').textContent = fmt(precio);
+  $('cc-piso').textContent = `Nunca cobres menos de ${fmt(Math.ceil(costo * 100) / 100)}: ese es su costo real.`;
+  $('cc-a').textContent = fmt(m); $('cc-b').textContent = fmt(tiempo); $('cc-c').textContent = fmt(fijo);
+  $('cc-d').textContent = fmt(costo); $('cc-e').textContent = fmt(gan);
+}
+document.getElementById('cc')!.addEventListener('submit', calcular);
+document.getElementById('cc')!.addEventListener('input', calcular);
+calcular();
+</script>

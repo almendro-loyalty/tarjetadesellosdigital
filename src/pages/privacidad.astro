@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Privacidad', path: '/privacidad/' }];
+---
+<Base
+  title="Privacidad · Navaja & Esmalte"
+  description="Política de privacidad de Navaja & Esmalte: las herramientas corren en tu navegador y no guardan lo que escribes."
+  path="/privacidad/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <section class="hero hero-sm">
+    <Migas items={migas} />
+    <h1>Política de privacidad</h1>
+  </section>
+  <article class="prosa">
+    <p>Corta y clara. Última actualización: 1 de diciembre de 2026.</p>
+    <h2>Las herramientas no guardan nada</h2>
+    <p>Lo que escribes en los generadores de nombres, en la <a href="/cuanto-cobrar/">calculadora de cuánto cobrar</a> y en <a href="/cada-cuanto-vuelve/">cada cuánto vuelve tu cliente</a> se calcula en tu navegador. No se manda a ningún servidor y no lo guardamos. Cuando cierras la página, se borra.</p>
+    <h2>Qué no hacemos</h2>
+    <ul>
+      <li>No pedimos registro ni correo para usar el sitio.</li>
+      <li>No usamos cookies propias ni herramientas de medición de visitas.</li>
+      <li>No vendemos ni compartimos datos personales.</li>
+    </ul>
+    <h2>Datos técnicos</h2>
+    <p>Como cualquier sitio web, el servidor que entrega estas páginas puede registrar datos técnicos de cada visita (dirección IP, navegador, página pedida) para funcionar y protegerse de abusos. Si más adelante sumamos una herramienta de medición de visitas, lo diremos aquí antes de activarla.</p>
+    <h2>Enlaces a otros sitios</h2>
+    <p>Algunas páginas enlazan a otros sitios, como el de la tarjeta de lealtad digital que recomendamos. Esos sitios tienen su propia política de privacidad.</p>
+    <h2>Contacto</h2>
+    <p>Para cualquier duda sobre privacidad, escríbenos a <a href="mailto:hola@tarjetadesellosdigital.com">hola@tarjetadesellosdigital.com</a>. También puedes leer <a href="/sobre-nosotros/">quiénes somos</a> o volver al <a href="/">inicio</a>.</p>
+  </article>
+</Base>

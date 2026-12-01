@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import GenNombres from '../components/GenNombres.astro';
+import Herramientas from '../components/Herramientas.astro';
+import { UNAS } from '../data/nombres';
+import { breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Nombres para salón de uñas', path: '/nombres-para-salon-de-unas/' }];
+---
+<Base
+  title="Nombres para salón de uñas: 12 ideas al instante"
+  description="Generador de nombres para salón de uñas: elige un estilo, escribe tu nombre si quieres y llévate 12 ideas para tu salón o tu mesa de uñas."
+  path="/nombres-para-salon-de-unas/"
+  ld={[breadcrumbLd(migas)]}
+>
+  <section class="hero hero-sm">
+    <Migas items={migas} />
+    <h1>Generador de nombres para salón de uñas</h1>
+    <p>Sirve igual para un salón con varias mesas que para la manicurista que empieza en casa. Elige el estilo, pon tu nombre si quieres y pide todas las tandas que necesites.</p>
+  </section>
+
+  <GenNombres estilos={UNAS} negocio="salón de uñas" ejemploK="Vale" />
+
+  <article class="prosa">
+    <h2>Cómo elegir el nombre de tu salón de uñas</h2>
+    <p>Las uñas se venden por foto: tu nombre va a aparecer debajo de cada imagen que compartas. Por eso conviene pensarlo como una firma.</p>
+    <ol class="pasos-g">
+      <li><b>Que se lea en la esquina de una foto.</b> Corto, sin símbolos raros y fácil de escribir con el pulgar.</li>
+      <li><b>Que diga uñas.</b> «Nails», «Uñas», «Nail Bar» o «Manos» le dicen a quien te encuentra qué haces sin abrir tu perfil.</li>
+      <li><b>Que te deje crecer.</b> Si mañana sumas pestañas o pedicure, un nombre como «Estudio Perla» aguanta; uno como «Solo Acrílicas», no.</li>
+      <li><b>Con tu nombre o sin él.</b> Con tu nombre ganas cercanía: la clienta va «con Vale». Sin él, el salón se puede vender o crecer sin depender de ti.</li>
+      <li><b>Que esté libre.</b> Revisa el mapa de tu ciudad, las redes y el registro de marcas de tu país antes de mandar a hacer el letrero o las tarjetas.</li>
+    </ol>
+
+    <h2>Qué estilo va contigo</h2>
+    <div class="tabla"><table>
+      <thead><tr><th scope="col">Estilo</th><th scope="col">Para un salón que…</th><th scope="col">Ejemplo del generador</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Elegante</th><td>Cuida cada detalle, trabaja con cita y quiere verse de revista.</td><td>Perla Nail Studio</td></tr>
+        <tr><th scope="row">Divertido</th><td>Hace diseños con color, piedras y temporadas.</td><td>Pura Chispa</td></tr>
+        <tr><th scope="row">Natural</th><td>Prefiere tonos suaves, manos cuidadas y ambiente tranquilo.</td><td>Manos de Pétalo</td></tr>
+        <tr><th scope="row">Moderno</th><td>Vive del gel, el acrílico y las tendencias.</td><td>Cromo Lab</td></tr>
+        <tr><th scope="row">De barrio</th><td>Atiende a las vecinas de siempre y a sus hijas.</td><td>Las Uñas de Vale</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Después del nombre</h2>
+    <ul class="check">
+      <li>Lee la guía completa para <a href="/negocio-de-unas/">empezar y crecer tu negocio de uñas</a>.</li>
+      <li>Saca tu lista de precios con la <a href="/cuanto-cobrar/">calculadora de cuánto cobrar</a>, sin copiar los del salón de al lado.</li>
+      <li>Decide cuántos sellos lleva tu tarjeta según <a href="/cada-cuanto-vuelve/">cada cuánto vuelve tu clienta</a>.</li>
+    </ul>
+  </article>
+
+  <section aria-labelledby="h-mas">
+    <h2 id="h-mas">Más herramientas</h2>
+    <Herramientas actual="/nombres-para-salon-de-unas/" />
+  </section>
+</Base>
