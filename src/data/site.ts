@@ -1,8 +1,10 @@
 export const SITE = 'https://tarjetadesellosdigital.com';
 export const NOMBRE = 'Navaja & Esmalte';
 export const DOMINIO = 'tarjetadesellosdigital.com';
-export const almendroUrl = (campaign: string) =>
-  `https://merchant.almendroapp.com/business/sign_up?utm_source=tarjetadesellosdigital.com&utm_medium=referral&utm_campaign=${campaign}`;
+// UTM (D7): utm_campaign = <lugar>__<ruta>. lugar: bloque | transicion | barra | guia. ruta: slug de la página («home» para «/»; en rutas anidadas, el último tramo).
+export const ruta = (path: string) => path.replace(/^\/+|\/+$/g, '').split('/').pop() || 'home';
+export const almendroUrl = (lugar: 'bloque' | 'transicion' | 'barra' | 'guia', path: string) =>
+  `https://merchant.almendroapp.com/business/sign_up?utm_source=tarjetadesellosdigital.com&utm_medium=referral&utm_campaign=${lugar}__${ruta(path)}`;
 
 export const NAV = [
   { href: '/nombres-para-barberia/', label: 'Nombres' },

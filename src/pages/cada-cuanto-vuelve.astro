@@ -18,7 +18,7 @@ const sellos = (d: number) => Math.min(10, Math.max(4, Math.round(120 / d)));
 const recordatorio = (d: number) => Math.max(1, d - 2);
 const extrano = (d: number) => d + Math.max(3, Math.round(d * 0.5));
 const filas = [7, 10, 14, 21, 30, 45, 60].map((d) => ({ d, s: sellos(d), r: recordatorio(d), x: extrano(d) }));
-const href = almendroUrl('cada-cuanto-vuelve');
+const href = almendroUrl('transicion', '/cada-cuanto-vuelve/');
 ---
 <Base
   title="Cada cuánto vuelve tu cliente: sellos, premio y mensaje"
@@ -129,7 +129,7 @@ const href = almendroUrl('cada-cuanto-vuelve');
     <p>Si quieres ordenar también los recordatorios de las citas que ya están en tu agenda, lee la guía de <a href="/agenda-y-citas/">agenda, recordatorios y citas que no llegan</a>.</p>
   </article>
 
-  <Almendro campaign="transicion" ampliada />
+  <Almendro ampliada />
 
   <section aria-labelledby="h-mas">
     <h2 id="h-mas">Más herramientas</h2>
@@ -156,6 +156,7 @@ function calcular() {
   g('cv-chip').textContent = `${l} · ${n} sellos · ${p}`;
   g('cv-copiar').textContent = 'Copiar';
   g('cv-res').hidden = false;
+  document.dispatchEvent(new CustomEvent('alm:resultado'));
 }
 chips.forEach((b) => b.addEventListener('click', () => { chips.forEach((c) => c.setAttribute('aria-pressed', String(c === b))); sel = b; if ((g('cv-d') as HTMLInputElement).value) calcular(); }));
 g('cv').addEventListener('submit', calcular);

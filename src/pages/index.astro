@@ -12,15 +12,17 @@ import Guias from '../components/Guias.astro';
 >
   <section class="hero">
     <p class="kick">Guía del negocio de belleza</p>
-    <h1>Barberías y salones que se llenan solos</h1>
-    <p class="lead">Nombres, precios y marketing para barberías y salones de uñas. Herramientas que haces en un minuto y guías sin rodeos, escritas para quien trabaja con la navaja o con la lima.</p>
-    <a class="btn" href="/nombres-para-barberia/">Genera el nombre de tu barbería</a>
+    <h1>Herramientas gratis para barberías y salones de uñas</h1>
+    <p class="frase">Genera el nombre, calcula cuánto cobrar y revisa cada cuánto vuelve.</p>
+    <a class="btn btn-heroe" href="/nombres-para-barberia/">Genera el nombre de tu barbería</a>
   </section>
 
-  <section aria-labelledby="h-tools">
+  <section class="h-tools" aria-labelledby="h-tools">
     <h2 id="h-tools">Herramientas gratis</h2>
-    <p class="prosa">Corren en tu navegador, no piden registro y no guardan lo que escribes.</p>
+    <p class="pasos-l"><span><b>1</b> Elige una herramienta ·</span> <span><b>2</b> Escribe tus datos ·</span> <span><b>3</b> Mira el resultado</span></p>
     <Herramientas />
+    <p class="prosa">Corren en tu navegador, no piden registro y no guardan lo que escribes.</p>
+    <p class="prosa">Nombres, precios y marketing para barberías y salones de uñas. Herramientas que haces en un minuto y guías sin rodeos, escritas para quien trabaja con la navaja o con la lima.</p>
   </section>
 
   <section class="prosa" aria-labelledby="h-guia">
@@ -43,5 +45,5 @@ import Guias from '../components/Guias.astro';
     <Guias />
   </section>
 
-  <Almendro campaign="home" />
+  <Almendro />
 </Base>
