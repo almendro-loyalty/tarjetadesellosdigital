@@ -172,3 +172,6 @@ tbody th{background:#efe6d8}
   .tool{margin-top:14px;padding:14px 14px 18px;box-shadow:6px 6px 0 var(--cereza);margin-right:6px}
   .tool h2:first-child{font-size:24px}
 }
+/* T6: imagen humana del héroe (una sola, debajo de la herramienta del héroe) */
+.heroe-foto{margin:8px auto 36px;max-width:800px}
+.heroe-foto img{display:block;width:100%;height:auto;border:2px solid var(--negro);box-shadow:8px 8px 0 var(--cereza)}
