@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Migas from '../components/Migas.astro';
 import Guias from '../components/Guias.astro';
 import { breadcrumbLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Negocio de uñas', path: '/negocio-de-unas/' }];
 const pasos = [
   { name: 'Decide qué servicios vas a ofrecer', text: 'Empieza con pocos servicios que hagas muy bien y súmale otros cuando tengas clientas fijas.' },
@@ -112,6 +113,7 @@ const pasos = [
     </ul>
   </article>
 
+  <BloqueGuia tema="Un negocio de uñas bien armado" ruta="/negocio-de-unas/" />
   <section aria-labelledby="h-mas">
     <h2 id="h-mas">Sigue leyendo</h2>
     <Guias actual="/negocio-de-unas/" />

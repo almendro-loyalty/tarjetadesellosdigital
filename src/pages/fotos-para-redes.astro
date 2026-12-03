@@ -4,6 +4,7 @@ import Migas from '../components/Migas.astro';
 import Guias from '../components/Guias.astro';
 import Herramientas from '../components/Herramientas.astro';
 import { breadcrumbLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Fotos para redes', path: '/fotos-para-redes/' }];
 const pasos = [
   { name: 'Limpia el lente y el fondo', text: 'Pasa un paño por el lente del celular y deja detrás solo un fondo liso: pared, tela o cartulina.' },
@@ -97,6 +98,7 @@ const pasos = [
     <p>Los perfiles que mejor muestran un trabajo no se hacen en una tarde de fotos: se hacen sacando una foto buena de cada servicio que te guste, todos los días. Deja el fondo y la luz siempre listos en tu lugar de trabajo para que la foto tome menos de un minuto. En un mes tendrás más material del que puedes publicar.</p>
   </article>
 
+  <BloqueGuia tema="Una buena foto de tu trabajo" ruta="/fotos-para-redes/" />
   <section aria-labelledby="h-mas">
     <h2 id="h-mas">Herramientas</h2>
     <Herramientas />
